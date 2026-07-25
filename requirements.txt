@@ -1,0 +1,23 @@
+# Vision core (Member A)
+ultralytics          # YOLOv11
+opencv-python
+torch
+torchvision
+
+# NLP / Speech (Member B)
+openai-whisper
+paddleocr
+paddlepaddle
+
+# Backend (Member C)
+fastapi
+uvicorn
+psycopg2-binary
+qdrant-client
+faiss-cpu
+
+# Shared utilities
+numpy
+pandas
+python-dotenv
+pytest
