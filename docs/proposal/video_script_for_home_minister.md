@@ -1,4 +1,4 @@
-# Video Script — Sakshi: AI-Powered Visual Investigation Platform
+# Video Script — EVIDENT AI
 ### For presentation to Hon'ble Home Minister of Kerala
 ### Duration: ~90 seconds | Style: simple, respectful, Malayalam-inflected, no jargon
 
@@ -102,7 +102,7 @@ no music swell — just a clean fade.
 > *(This is an AI tool built for Kerala Police, that understands Malayalam, made for
 > our own needs. With Cyberdome's guidance, we hope to take this forward.)*
 
-**On-screen text:** "Sakshi — an AI Investigation Copilot for Kerala Police"
+**On-screen text:** "EVIDENT AI — an AI Investigation Copilot for Kerala Police"
 **Final card:** "Proposed for Kerala Police Cyberdome | [Your name] | MES College of Engineering"
 
 ---

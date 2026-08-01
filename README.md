@@ -1,4 +1,4 @@
-# AI-Powered Visual Investigation Platform
+# EVIDENT AI
 
 Turning thousands of hours of CCTV, mobile and social-media footage into searchable,
 courtroom-ready evidence — built for Kerala Police's investigation workflows and languages.
