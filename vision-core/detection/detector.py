@@ -100,9 +100,15 @@ class ObjectDetector:
 
                 frame_number += 1
 
-                # Update frame dimensions dynamically if VideoCapture properties were unavailable
+                # Native original frame dimensions
+                native_h, native_w = frame.shape[:2]
+
+                # Ensure frame_width and frame_height store the video's actual native resolution
+                frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+                frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
                 if frame_width <= 0 or frame_height <= 0:
-                    frame_height, frame_width = frame.shape[:2]
+                    frame_width = native_w
+                    frame_height = native_h
 
                 # Elapsed timestamp calculation in seconds
                 pos_msec = cap.get(cv2.CAP_PROP_POS_MSEC)
@@ -125,6 +131,11 @@ class ObjectDetector:
                 if boxes is None or len(boxes) == 0:
                     continue
 
+                # Calculate explicit scale ratio between inference result shape and original frame resolution
+                result_h, result_w = results[0].orig_shape
+                scale_x = frame_width / float(result_w) if result_w > 0 else 1.0
+                scale_y = frame_height / float(result_h) if result_h > 0 else 1.0
+
                 detection_idx = 0
                 for box in boxes:
                     cls_id = int(box.cls[0].item())
@@ -132,7 +143,20 @@ class ObjectDetector:
 
                     if cls_id in self.target_classes and conf >= self.confidence_threshold:
                         detection_idx += 1
-                        x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
+                        raw_x1, raw_y1, raw_x2, raw_y2 = box.xyxy[0].tolist()
+
+                        # Scale bounding box coordinates back to native original frame resolution
+                        x1 = int(round(raw_x1 * scale_x))
+                        y1 = int(round(raw_y1 * scale_y))
+                        x2 = int(round(raw_x2 * scale_x))
+                        y2 = int(round(raw_y2 * scale_y))
+
+                        # Clamp within native image boundaries
+                        x1 = max(0, min(x1, frame_width))
+                        y1 = max(0, min(y1, frame_height))
+                        x2 = max(0, min(x2, frame_width))
+                        y2 = max(0, min(y2, frame_height))
+
                         object_class = self.target_classes[cls_id]
 
                         # Format unique detection ID: CASE_001_camera01.mp4_000001_001
