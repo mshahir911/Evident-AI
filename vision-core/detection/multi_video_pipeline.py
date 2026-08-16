@@ -53,6 +53,17 @@ except ImportError:
         sys.path.insert(0, str(tracking_dir))
     from tracker import ObjectTracker
 
+try:
+    from tracking.reidentification.track_stitcher import TrackStitcher
+except ImportError:
+    reid_dir = vision_core_dir / "tracking" / "reidentification"
+    if str(reid_dir) not in sys.path:
+        sys.path.insert(0, str(reid_dir))
+    try:
+        from reidentification.track_stitcher import TrackStitcher
+    except ImportError:
+        from track_stitcher import TrackStitcher
+
 # Configure standard logging format
 logging.basicConfig(
     level=logging.INFO,
@@ -161,6 +172,15 @@ def run_pipeline(
     tracker = ObjectTracker()
     all_records = tracker.track(all_records, video_fps_map=video_fps_map)
 
+    # Step 3: Perform Appearance-Based Intra-Video Track Stitching
+    logger.info("Running appearance-based track stitching stage ...")
+    video_paths_map = {vf.name: vf for vf in video_files}
+    stitcher = TrackStitcher()
+    all_records, merge_records = stitcher.stitch(
+        records=all_records,
+        video_paths_map=video_paths_map,
+    )
+
     # Automatic output folder creation
     json_dir = base_output_dir / "json"
     csv_dir = base_output_dir / "csv"
@@ -170,7 +190,7 @@ def run_pipeline(
     json_file = json_dir / f"{case_id}.json"
     csv_file = csv_dir / f"{case_id}.csv"
 
-    # Step 3: Export structured tracked results
+    # Step 4: Export structured tracked & stitched results
     export_json(
         records=all_records,
         output_file=json_file,

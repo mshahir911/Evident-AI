@@ -3,6 +3,7 @@ ultralytics          # YOLOv11
 opencv-python
 torch
 torchvision
+supervision          # ByteTrack tracking
 
 # NLP / Speech (Member B)
 openai-whisper
